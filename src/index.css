@@ -1,0 +1,212 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 56% 91%; /* #F5F5DC beige */
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 94 38% 74%; /* #C6E2B5 green */
+    --primary-foreground: 24 9.8% 10%;
+
+    --secondary: 197 71% 62%; /* #87CEEB blue */
+    --secondary-foreground: 24 9.8% 10%;
+
+    --teal-green: 180 100% 25%; /* Teal green */
+    --dark-pink: 330 100% 35%; /* Dark pink */
+    --emerald-green: 160 84% 39%; /* Emerald green */
+    --logo-green: 158 64% 28%; /* Logo green from first image */
+
+    /* Soft pastel gradient colors */
+    --gradient-lavender: 260 60% 85%;
+    --gradient-peach: 20 60% 85%;
+    --gradient-mint: 140 60% 85%;
+    --gradient-rose: 340 60% 85%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 94 38% 74%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 94 38% 74%;
+    --primary-foreground: 24 9.8% 10%;
+    --secondary: 197 71% 62%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 94 38% 74%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  /* Enhanced floating animation for journey button */
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0px) scale(1);
+    }
+    33% { 
+      transform: translateY(-10px) scale(1.02);
+    }
+    66% { 
+      transform: translateY(-5px) scale(1.01);
+    }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { 
+      transform: translateY(0px);
+    }
+    50% { 
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% { 
+      transform: translateY(0);
+    }
+    50% { 
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { 
+      opacity: 1;
+    }
+    50% { 
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes gradient-cycle {
+    0% {
+      background: linear-gradient(135deg, hsl(var(--gradient-lavender)), hsl(var(--gradient-peach)));
+    }
+    25% {
+      background: linear-gradient(135deg, hsl(var(--gradient-peach)), hsl(var(--gradient-mint)));
+    }
+    50% {
+      background: linear-gradient(135deg, hsl(var(--gradient-mint)), hsl(var(--gradient-rose)));
+    }
+    75% {
+      background: linear-gradient(135deg, hsl(var(--gradient-rose)), hsl(var(--gradient-lavender)));
+    }
+    100% {
+      background: linear-gradient(135deg, hsl(var(--gradient-lavender)), hsl(var(--gradient-peach)));
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient-cycle 15s ease-in-out infinite;
+  }
+
+  @keyframes gentle-pan {
+    0% { 
+      transform: scale(1.1) translateX(0px) translateY(0px) rotate(0deg); 
+    }
+    25% { 
+      transform: scale(1.15) translateX(-10px) translateY(-5px) rotate(0.5deg); 
+    }
+    50% { 
+      transform: scale(1.2) translateX(0px) translateY(-10px) rotate(0deg); 
+    }
+    75% { 
+      transform: scale(1.15) translateX(10px) translateY(-5px) rotate(-0.5deg); 
+    }
+    100% { 
+      transform: scale(1.1) translateX(0px) translateY(0px) rotate(0deg); 
+    }
+  }
+
+  @keyframes zoom-breathe {
+    0%, 100% { 
+      transform: scale(1); 
+      filter: brightness(1) contrast(1); 
+    }
+    50% { 
+      transform: scale(1.05); 
+      filter: brightness(1.1) contrast(1.1); 
+    }
+  }
+
+  @keyframes fade-overlay {
+    0%, 100% { 
+      opacity: 0.1; 
+    }
+    50% { 
+      opacity: 0.3; 
+    }
+  }
+
+  @keyframes color-transition {
+    0%, 100% {
+      color: hsl(var(--logo-green));
+    }
+    50% {
+      color: hsl(var(--dark-pink));
+    }
+  }
+
+  .animate-color-transition {
+    animation: color-transition 10s ease-in-out infinite;
+  }
+}
